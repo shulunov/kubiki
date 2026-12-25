@@ -169,4 +169,10 @@ for (const t of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventLi
 
 show('home');
 scores.flush();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+// Сохраняет игру в телефоне, чтобы дальше она открывалась без сети.
+async function install(tries = 8) {
+  try { await navigator.serviceWorker.register('sw.js'); } catch {
+    if (tries > 1) setTimeout(() => install(tries - 1), 3000);
+  }
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') install();

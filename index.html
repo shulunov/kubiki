@@ -90,6 +90,11 @@
   <ol id="rows"></ol>
   <div class="actions"><button class="primary" id="scores-back">Назад</button></div>
 </section>
-<script type="module" src="js/main.js"></script>
+<section class="screen" id="failed" hidden>
+  <h2>Игра не загрузилась</h2>
+  <p>Соединение прервалось. Попробуйте ещё раз.</p>
+  <div class="actions"><button class="primary" onclick="location.reload()">Обновить</button></div>
+</section>
+<script type="module" src="js/main.js" onerror="document.getElementById('failed').hidden=false"></script>
 </body>
 </html>

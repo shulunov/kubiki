@@ -65,6 +65,7 @@ export function createScores(url) {
 export function topByPlayer(rows) {
   const best = new Map();
   for (const r of rows) {
+    if (!r.name || !r.player) continue; // запись, наполовину удалённая в консоли
     if (!best.has(r.player) || best.get(r.player).score < r.score) best.set(r.player, r);
   }
   return [...best.values()].sort((a, b) => b.score - a.score || a.at - b.at).slice(0, 50);

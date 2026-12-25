@@ -5,7 +5,7 @@ globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) 
 const { createScores, topByPlayer } = await import('../js/scores.js');
 
 test('в таблице один лучший результат на игрока', () => {
-  const t = topByPlayer([{ player: 'a', score: 5, at: 1 }, { player: 'b', score: 7, at: 2 }, { player: 'a', score: 9, at: 3 }]);
+  const t = topByPlayer([{ name: 'А', player: 'a', score: 5, at: 1 }, { name: 'Б', player: 'b', score: 7, at: 2 }, { name: 'А', player: 'a', score: 9, at: 3 }, { player: 'c', score: 99, at: 4 }]);
   assert.deepEqual(t.map((r) => [r.player, r.score]), [['a', 9], ['b', 7]]);
 });
 test('рекорд без связи ждёт и уходит один раз, даже если ответ потерялся', async () => {
