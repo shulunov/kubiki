@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кубики</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Складывайте фигуры в линии и соревнуйтесь с друзьями.">
+<meta name="theme-color" content="#F8FAFC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Кубики">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <button class="slot" data-act="hold" aria-label="Отложить фигуру в запас"><span>Запас</span><canvas id="hold"></canvas></button>
+    <div class="stats">
+      <output id="score">0</output>
+      <p>Уровень <b id="level">1</b></p><p>Линии <b id="lines">0</b></p>
+      <button class="pause" id="pause">Пауза</button>
+    </div>
+    <div class="slot"><span>Дальше</span><canvas id="next"></canvas></div>
+  </header>
+  <div id="stage"><canvas id="board" role="img" aria-label="Игровое поле"></canvas></div>
+  <nav aria-label="Управление">
+    <button data-act="left" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button data-act="right" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    <button data-act="down" aria-label="Быстрее вниз"><svg viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg></button>
+    <button data-act="drop" aria-label="Сбросить"><svg viewBox="0 0 24 24"><path d="M12 4v11M6.5 10 12 15.5 17.5 10M6 20h12"/></svg></button>
+    <button data-act="rotate" class="main" aria-label="Повернуть"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5V8h-4.5"/></svg></button>
+  </nav>
+</main>
+
+<section class="screen" data-screen="home">
+  <svg class="logo" viewBox="0 0 120 72" aria-hidden="true"><g fill="#BE9ADB"><rect x="1" y="1" width="22" height="22" rx="5"/><rect x="25" y="1" width="22" height="22" rx="5"/><rect x="49" y="1" width="22" height="22" rx="5"/><rect x="25" y="25" width="22" height="22" rx="5"/></g><g fill="#8CCB9B"><rect x="1" y="25" width="22" height="22" rx="5"/><rect x="1" y="49" width="22" height="22" rx="5"/><rect x="25" y="49" width="22" height="22" rx="5"/><rect x="49" y="49" width="22" height="22" rx="5"/></g><g fill="#F0CE6B"><rect x="73" y="25" width="22" height="22" rx="5"/><rect x="97" y="25" width="22" height="22" rx="5"/><rect x="73" y="49" width="22" height="22" rx="5"/><rect x="97" y="49" width="22" height="22" rx="5"/></g></svg>
+  <h1>Кубики</h1>
+  <p id="home-best"></p>
+  <div class="actions">
+    <button class="primary" id="play">Играть</button>
+    <button id="fresh">Начать заново</button>
+    <button data-open="scores">Рекорды</button>
+  </div>
+  <dl class="help">
+    <dt>Касание</dt><dd>повернуть</dd>
+    <dt>Вести вбок</dt><dd>двигать</dd>
+    <dt>Резко вниз</dt><dd>сбросить</dd>
+    <dt>Вверх</dt><dd>отложить в запас</dd>
+  </dl>
+  <button class="link" id="who">Играет <b id="who-name"></b>. Сменить имя</button>
+</section>
+
+<section class="screen" data-screen="name" hidden>
+  <h2>Как вас записать?</h2>
+  <p>Это имя увидят друзья в таблице рекордов.</p>
+  <form id="name-form" class="actions">
+    <input id="name" maxlength="16" required autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Имя">
+    <button class="primary">Сохранить</button>
+    <button type="button" id="name-back">Назад</button>
+  </form>
+</section>
+
+<section class="screen" data-screen="pause" hidden>
+  <h2>Пауза</h2>
+  <div class="actions">
+    <button class="primary" id="resume">Продолжить</button>
+    <button id="restart">Начать заново</button>
+    <button data-open="scores">Рекорды</button>
+    <button data-open="home">На главный экран</button>
+  </div>
+</section>
+
+<section class="screen" data-screen="over" hidden>
+  <h2 id="over-title"></h2>
+  <output id="over-score" class="big"></output>
+  <p id="over-note" aria-live="polite"></p>
+  <div class="actions">
+    <button class="primary" id="again">Ещё раз</button>
+    <button data-open="scores">Рекорды</button>
+    <button data-open="home">На главный экран</button>
+  </div>
+</section>
+
+<section class="screen top" data-screen="scores" hidden>
+  <h2 id="scores-title">Рекорды</h2>
+  <p id="scores-status" aria-live="polite" hidden></p>
+  <ol id="rows"></ol>
+  <div class="actions"><button class="primary" id="scores-back">Назад</button></div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
