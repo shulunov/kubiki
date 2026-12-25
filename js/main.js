@@ -2,7 +2,7 @@ import * as E from './engine.js';
 import { DB_URL } from './config.js';
 import { createScores, store } from './scores.js';
 import { drawBoard, drawPreview, fitCanvas } from './view.js';
-import { bindGestures, bindButtons, bindKeys } from './input.js';
+import { bindButtons, bindKeys } from './input.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('ru-RU');
@@ -158,7 +158,6 @@ click('scores-back', () => show(back));
 for (const b of document.querySelectorAll('[data-open="scores"]')) b.addEventListener('click', openScores);
 for (const b of document.querySelectorAll('[data-open="home"]')) b.addEventListener('click', () => show('home'));
 
-bindGestures($('stage'), { cell: () => cell, serial: () => game?.serial, act });
 bindButtons($('app'), act);
 bindKeys(() => screen === 'play', act);
 addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
