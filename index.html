@@ -19,7 +19,6 @@
   <header>
     <div class="side">
       <button class="slot" data-act="hold" aria-label="Отложить фигуру в запас"><span>Запас</span><canvas id="hold"></canvas></button>
-      <button class="drop" data-act="drop" aria-label="Сбросить"><svg viewBox="0 0 24 24"><path d="M12 4v11M6.5 10 12 15.5 17.5 10M6 20h12"/></svg></button>
     </div>
     <div class="stats">
       <output id="score">0</output>
@@ -33,7 +32,7 @@
     <button data-act="left" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
     <button data-act="right" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
     <button data-act="down" aria-label="Быстрее вниз"><svg viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg></button>
-    <button data-act="rotate" class="main" aria-label="Повернуть"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5V8h-4.5"/></svg></button>
+    <button data-act="rotate" class="main" aria-label="Повернуть"><svg viewBox="0 0 24 24"><path d="M5.5 14.5 12 8l6.5 6.5"/></svg></button>
   </nav>
 </main>
 
@@ -48,9 +47,9 @@
   </div>
   <dl class="help">
     <dt>← → ↓</dt><dd>двигать фигуру</dd>
-    <dt>↻</dt><dd>повернуть</dd>
-    <dt>⤓</dt><dd>сразу бросить вниз</dd>
-    <dt>Запас</dt><dd>нажмите, чтобы отложить фигуру</dd>
+    <dt>↑</dt><dd>повернуть</dd>
+    <dt>Два касания поля</dt><dd>сразу бросить вниз</dd>
+    <dt>Запас</dt><dd>нажать, чтобы отложить</dd>
   </dl>
   <button class="link" id="who">Играет <b id="who-name"></b>. Сменить имя</button>
 </section>

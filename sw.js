@@ -1,5 +1,5 @@
 // При каждой публикации увеличивать VERSION, иначе телефоны останутся на старой версии.
-const VERSION = 'kubiki-4';
+const VERSION = 'kubiki-5';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png',
   ...['main', 'engine', 'view', 'input', 'scores', 'config'].map((f) => `js/${f}.js`)];
 // Соединение с GitHub в некоторых сетях часто обрывается, поэтому каждый файл пробуем несколько раз.
